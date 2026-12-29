@@ -1,6 +1,8 @@
-# ResumeMatch — Resume ↔ Job Description Matcher
+# ResumeMatch — AI Resume & Job Match Analyzer
 
-[![GitHub](https://img.shields.io/badge/repository-github-blue)](https://github.com/mohamine777/Resume-match)
+**Explainable resume-to-job comparison with a structured AI workflow.**
+
+![Next.js](https://img.shields.io/badge/Next.js-111827?style=flat-square&logo=nextdotjs&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-16A36A?style=flat-square&logo=supabase&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-4285F4?style=flat-square&logo=googlegemini&logoColor=white) ![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white)
 
 ResumeMatch is a full-stack SaaS web application that tells you, in plain language and with
 numbers, how well your resume fits a specific job description. Upload a text-based PDF resume,
@@ -12,7 +14,7 @@ paste the posting, and get:
 - **Actionable bullet-point suggestions** for improving the resume
 
 Built with Next.js (App Router), Supabase (Postgres + Auth + RLS + private Storage), and
-Google Gemini. The app is Arabic-English bilingual friendly (RTL+LTR UI tested) with a modern
+Google Gemini. The UI is designed to accommodate Arabic and English (RTL/LTR layout) with a modern
 design-token system (light/dark mode) built on Tailwind CSS.
 
 ---
@@ -21,7 +23,7 @@ design-token system (light/dark mode) built on Tailwind CSS.
 
 1. [Project status](#project-status)
 2. [Key features](#key-features)
-3. [Screenshots](#screenshots)
+3. [Engineering highlights](#engineering-highlights)
 4. [Technology stack](#technology-stack)
 5. [Architecture overview](#architecture-overview)
 6. [How the resume-matching workflow works](#how-the-resume-matching-workflow-works)
@@ -47,7 +49,7 @@ design-token system (light/dark mode) built on Tailwind CSS.
 
 ## Project status
 
-### ✅ Implemented and verified
+### Implemented features
 
 - **Auth flows** — sign up, sign in, sign out, password reset, protected routes via middleware.
 - **Resume upload** — text-based PDF only; validated by magic bytes server-side; stored in a
@@ -63,7 +65,9 @@ design-token system (light/dark mode) built on Tailwind CSS.
 - **Design system** — Tailwind tokens (indigo primary, accent/warning/danger palettes, 8px
   spacing grid), skeleton loaders, focus rings, hover micro-interactions.
 
-### 🔍 Verified by automated checks (this repo, as of the last commit)
+### Previously documented automated checks
+
+The results below are from the project's prior verification notes. Run the commands locally to confirm the current build; this documentation change does not rerun them.
 
 | Check         | Command            | Result                         |
 | ------------- | ------------------ | ------------------------------ |
@@ -99,16 +103,14 @@ design-token system (light/dark mode) built on Tailwind CSS.
 
 ---
 
-## Screenshots
+## Engineering highlights
 
-> ⚠️ Placeholders — actual screenshots not yet captured. Replace these with your own.
+- **Privacy-aware design:** private resume storage, signed download URLs, and database row-level security.
+- **Structured AI pipeline:** server-side PDF extraction, input checks and Zod validation of Gemini responses.
+- **SaaS workflow:** protected pages, analysis history and atomic credit tracking in PostgreSQL.
+- **Quality checks:** lint, type checking, Vitest tests and production build scripts.
 
-| Page | Placeholder |
-|---|---|
-| Landing | `docs/screenshots/landing.png` *(not yet captured)* |
-| Analyze | `docs/screenshots/analyze.png` *(not yet captured)* |
-| Analysis Result | `docs/screenshots/result.png` *(not yet captured)* |
-| Dashboard | `docs/screenshots/dashboard.png` *(not yet captured)* |
+Explore [application routes](src/app/), [AI schema and utilities](src/lib/), [SQL migrations](supabase/migrations/), and [tests](tests/).
 
 ---
 
@@ -518,3 +520,7 @@ MIT or Apache-2.0).
 
 - Repository: <https://github.com/mohamine777/Resume-match>
 - Live demo: *(not deployed yet — see [Deployment](#deployment))*
+
+---
+
+Explore more projects on [@mohamine777](https://github.com/mohamine777).
