@@ -93,7 +93,7 @@ The results below are from the project's prior verification notes. Run the comma
 | Analyze matching score between a resume and a JD | `src/app/analysis/[id]/page.tsx` |
 | Identify matched & missing skills / keywords | same page, from Gemini's structured JSON |
 | Show experience alignment | same page |
-| Magical filtered resume upload with drag & drop | `src/app/analyze/page.tsx` |
+| PDF resume upload with drag and drop | `src/app/analyze/page.tsx` |
 | Monthly usage limits enforced with an atomic SQL RPC | `supabase/migrations/0001_init.sql` |
 | PDF text extraction (no browser PDF parsing) | `src/lib/pdf.ts` |
 | Zod-validated Gemini responses | `src/lib/gemini/schema.ts` |
@@ -287,8 +287,7 @@ imported only from server code (`src/app/api/**`).
 
 ## Supabase project configuration
 
-The project's live Supabase dashboard:
-<https://supabase.com/dashboard/project/yxcwtzhwvfwdltwuvkfg>
+Create or select **your own** Supabase project at <https://supabase.com/dashboard>.
 
 1. From **Project Settings → API** copy:
    - `Project URL` → `NEXT_PUBLIC_SUPABASE_URL`
@@ -309,7 +308,7 @@ They must be **applied in order**. Two options — pick one:
 
 ### Option A — Supabase SQL Editor (no CLI needed)
 
-1. Open <https://supabase.com/dashboard/project/yxcwtzhwvfwdltwuvkfg/sql/new>
+1. Open the SQL Editor in your own Supabase project dashboard
 2. Copy the whole content of
    [0001_init.sql](supabase/migrations/0001_init.sql) into the editor → **Run**.
 3. Repeat for [0002_rls.sql](supabase/migrations/0002_rls.sql) → **Run**.
@@ -320,7 +319,7 @@ They must be **applied in order**. Two options — pick one:
 ### Option B — Supabase CLI
 
 ```bash
-npx supabase link --project-ref yxcwtzhwvfwdltwuvkfg
+npx supabase link --project-ref YOUR_PROJECT_REF
 npx supabase db push
 ```
 
@@ -519,7 +518,7 @@ MIT or Apache-2.0).
 **Mohamine** — [GitHub: mohamine777](https://github.com/mohamine777)
 
 - Repository: <https://github.com/mohamine777/Resume-match>
-- Live demo: *(not deployed yet — see [Deployment](#deployment))*
+- Deployment URL listed in the repository: [ResumeMatch](https://resume-match-rho-seven.vercel.app) (runtime availability not verified here).
 
 ---
 
